@@ -1,0 +1,12 @@
+<p>home works!</p>
+<a routerLink="/profile" [queryParams]="{id:1,name:'anil',age:29}">Go to anil's profile</a>
+<br>
+<a routerLink="/profile" [queryParams]="{id:2,name:'sam',age:25}">Go to sam's profile</a>
+
+<button (click)="gotoprofile()">Go to profile</button>
+
+<hr>
+
+<a routerLink="/about/bipul">Go to about bipul</a>
+<br>
+<a [routerLink]="['/about', 'sam']">Go to about sam</a>
