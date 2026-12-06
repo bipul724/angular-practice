@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, ViewChild, ViewContainerRef } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
@@ -8,5 +8,15 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('lazy-loading-components');
+  @ViewChild('container',{read:ViewContainerRef}) 
+  container: ViewContainerRef | undefined;
+
+
+  async loadUserDetails(){
+    this.container?.clear();
+    console.log("Hello");
+    const {UserDetails} = await import('./user-details/user-details')
+    this.container?.createComponent(UserDetails)
+    
+  }
 }
