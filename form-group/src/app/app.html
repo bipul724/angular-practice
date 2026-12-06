@@ -1,0 +1,11 @@
+<h1>Reactive form</h1>
+
+<form [formGroup]="loginForm" (ngSubmit)="handleProfile()" method="post">
+  <input type="text" formControlName="name" placeholder="enter Name">
+  <br><br>
+  <input type="email" formControlName="email" placeholder="enter email">
+  <br><br>
+  <input type="password" formControlName="password" placeholder="enter password">
+  <br><br>
+  <button type="submit">Submit</button>
+</form>
